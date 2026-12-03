@@ -1,0 +1,45 @@
+# ver
+# ---
+# Represents a single
+# semantic version. 
+pat ver: natural * |.| * natural * |.| * natural
+
+# ver_major(ver)
+# ---
+# Return the 'major' part of
+# the given version.
+def ver_major(version: ver) -> natural:
+    match |<major: natural>.<natural>.<natural>| in version:
+        major
+    else raise |...|
+
+# ver_minor(ver)
+# ---
+# Return the 'minor' part of
+# the given version.
+def ver_minor(version: ver) -> natural:
+    match |<natural>.<minor: natural>.<natural>| in version:
+        minor
+    else raise |...|
+
+# ver_patch(ver)
+# ---
+# Return the 'patch' part of
+# the given version.
+def ver_patch(version: ver) -> natural:
+    match |<natural>.<natural>.<patch: natural>| in version:
+        patch
+    else raise |...|
+
+# ver_unreleased(ver)
+# ---
+# Determine whether the given
+# version is not yet released.
+#
+# A version is condisered unreleased
+# if its major is set to '0':
+#
+# 0.24.7
+#
+def ver_unreleased(version: ver) -> natural:
+    ver_major(version) = |0|
