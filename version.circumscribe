@@ -41,5 +41,5 @@ def ver_patch(version: ver) -> natural:
 #
 # 0.24.7
 #
-def ver_unreleased(version: ver) -> natural:
+def ver_unreleased(version: ver) -> boolean:
     ver_major(version) = |0|
